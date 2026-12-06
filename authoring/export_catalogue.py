@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 repo = Path(__file__).resolve().parent.parent
 cards = json.loads((repo / 'authoring/discoveries.json').read_text())['cards']
-# Keep the remaining historical order IDs stable so existing item predicates and
-# saved discovery identities are not renumbered after retiring Hazards lessons.
-assert len(cards) == 45 and sorted(c['order'] for c in cards) == [i for i in range(1, 54) if i not in {2, 6, 7, 21, 27, 28, 29, 39}]
-assert len({c['id'] for c in cards}) == 45
+# The card order also selects its item model; keep the surviving slots stable.
+assert sorted(c['order'] for c in cards) == [1, 3, 4, 5, 10, 23, 44]
+assert len({c['id'] for c in cards}) == 7
 assert all(c.get('short_title') and len(c['short_title']) <= 24 for c in cards)
 textures = repo / 'src/main/resources/assets/better_discovery_guides/textures/gui/threads'
+# evidence.adapter_sources locates the trigger; evidence.implementation locates the rule
+# described to the player. Both use workspace-relative paths and stay out of card copy.
 threads = []
 for card in cards:
     row = {k: v for k, v in card.items() if k not in {'scene', 'evidence'}}

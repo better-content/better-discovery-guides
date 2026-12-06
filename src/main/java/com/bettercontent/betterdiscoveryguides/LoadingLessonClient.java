@@ -192,9 +192,11 @@ public final class LoadingLessonClient {
     }
 
     static String lessonBody(LoadingBrief brief) {
-        if (brief.id().equals("movement")) return brief.body().replace("uses Shift", "uses " + keyLabel("key.parcool.FastRun", "Shift"))
-            .replace("uses Mouse 5", "uses " + keyLabel("key.parcool.Vault", "Mouse 5"))
-            .replace("uses R;", "uses " + keyLabel("key.parcool.Dodge", "R") + ";");
+        // Direct actions use ParCool's live mappings. Only the alternate gesture uses physical keys:
+        // better-compat-fixes/client/ArrowDoubleTapDodgeClient.java (not the movement bindings).
+        if (brief.id().equals("movement")) return brief.body().replace("{fast_run}", keyLabel("key.parcool.FastRun", "see Controls"))
+            .replace("{vault}", keyLabel("key.parcool.Vault", "see Controls"))
+            .replace("{dodge}", keyLabel("key.parcool.Dodge", "see Controls"));
         if (brief.id().equals("plonk")) return brief.body().replace("the shown key", keyLabel("key.plonk.place", "Minus"));
         return brief.body();
     }

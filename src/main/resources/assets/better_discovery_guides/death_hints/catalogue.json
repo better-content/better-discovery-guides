@@ -1133,7 +1133,7 @@
       "id": "life_after_death",
       "concept_id": "powers.life_becomes_capable",
       "pool": "discovery",
-      "text": "Death hands your Life points back. Take a moment to plan the next build instead of repeating the last one.",
+      "text": "Death clears both spent and unspent Life points. Your auto-allocation plan survives; review it before earning points again.",
       "contexts": [],
       "required_mods": [
         "better_rpg_progression"
@@ -1209,7 +1209,7 @@
       "id": "font_metallurgy",
       "concept_id": "works.motion_becomes_industry",
       "pool": "discovery",
-      "text": "Some worlds past a Dimensional Font hold what a Tinkers' smeltery needs. Look up grout in EMI before you choose a destination.",
+      "text": "Combine two different underground rock families to make grout. Check the pairs in EMI, then smelt or blast the grout into Seared Bricks.",
       "contexts": [],
       "required_mods": [
         "better_dimension_fonts",
@@ -1239,7 +1239,7 @@
       "requirements": [],
       "sources": [
         "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/compat/TConstructThreads.java",
-        "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/mixin/TinkerRepairResultMixin.java"
+        "better-content-modpack/mods/tinkers-construct.pw.toml"
       ],
       "surfaces": [
         "menu"
@@ -1686,39 +1686,22 @@
       "id": "spirit_markets",
       "concept_id": "economy.spirits_remember_kills",
       "pool": "discovery",
-      "text": "Village markets want the right trading-spirit colors, so check a merchant's trade before you go collecting.",
+      "text": "Check the shard named in a merchant's offer before collecting spirits. Different markets take different shards.",
       "contexts": [],
       "required_mods": [
         "better_spirit_commerce"
       ],
       "requirements": [],
       "sources": [
-        "mod_source/better-spirit-commerce/src/main/java/com/bettercontent/economy/registry/SpiritProfessions.java",
-        "mod_source/better-spirit-commerce/src/main/java/com/bettercontent/economy/trader/WanderingTraderGameTests.java"
+        "mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/LocalMarket.java",
+        "mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/VillageStarterOffer.java"
       ],
       "surfaces": [
         "menu"
       ]
     },
     {
-      "id": "orbit_possible",
-      "concept_id": "works.leave_atmosphere",
-      "pool": "teaser",
-      "text": "Creating Space can take you past the sky to Earth orbit. Before a launch, know your destination, your engine's power, and your fuel range.",
-      "contexts": [],
-      "required_mods": [
-        "creatingspace"
-      ],
-      "requirements": [],
-      "sources": [
-        "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/compat/CreatingSpaceThreads.java",
-        "better-content-modpack/kubejs/server_scripts/progression/60_aerospace.js"
-      ],
-      "surfaces": [
-        "menu"
-      ]
-    },
-    {
+
       "id": "world_successor",
       "concept_id": "fragility.world_can_be_condensed",
       "pool": "teaser",
@@ -2156,24 +2139,7 @@
       ]
     },
     {
-      "id": "overworld_rats_future",
-      "concept_id": "world.overworld_rat_ecology",
-      "pool": "teaser",
-      "text": "Coastal pirats and deep-cave ores are part of Overworld Rats ecology. Explore its resources before planning specialized rat work.",
-      "contexts": [],
-      "required_mods": [
-        "rats"
-      ],
-      "requirements": [],
-      "sources": [
-        "better-content-modpack/kubejs/data/kubejs/forge/biome_modifier/rat_cave_spawns.json",
-        "better-content-modpack/kubejs/data/kubejs/forge/biome_modifier/rat_coastal_spawns.json"
-      ],
-      "surfaces": [
-        "menu"
-      ]
-    },
-    {
+
       "id": "beetle_route_beacons",
       "concept_id": "works.rail_beetle",
       "pool": "teaser",
@@ -2229,23 +2195,7 @@
       ]
     },
     {
-      "id": "space_workshop",
-      "concept_id": "works.leave_atmosphere",
-      "pool": "teaser",
-      "text": "The road to space runs through an engineering table, an electrolyzer, and an air liquefier. The alloys that follow are worth planning for.",
-      "contexts": [],
-      "required_mods": [
-        "creatingspace"
-      ],
-      "requirements": [],
-      "sources": [
-        "better-content-modpack/kubejs/server_scripts/progression/60_aerospace.js"
-      ],
-      "surfaces": [
-        "menu"
-      ]
-    },
-    {
+
       "id": "door_healing_locked",
       "concept_id": "survival.door_healing_locked",
       "pool": "survival",
@@ -2293,7 +2243,7 @@
       "id": "door_prepare",
       "concept_id": "survival.door_prepare",
       "pool": "survival",
-      "text": "Empty health puts you at Death's Door instead of killing you outright. The next hit can. Heal for health, treat injuries in Body.",
+      "text": "Most lethal hits from positive health put you at Death's Door. Get to safety and heal when the lock ends. Use Mend separately for injuries.",
       "contexts": [],
       "required_mods": [
         "better_deaths_door"
@@ -2312,7 +2262,7 @@
       "id": "injury_medicine_ready",
       "concept_id": "survival.injury_medicine_ready",
       "pool": "survival",
-      "text": "You have medicine for one of your injuries. Reach safety, open Body, pick the injury, and finish the treatment.",
+      "text": "Mending is in progress. Keep the inventory open to finish treatment.",
       "contexts": [
         "injury_cure"
       ],
@@ -2334,7 +2284,7 @@
       "id": "trauma_penalties",
       "concept_id": "survival.trauma_penalties",
       "pool": "survival",
-      "text": "Every hit on an existing injury makes it worse while the trauma lasts. Break contact and treat it in Body.",
+      "text": "Trauma temporarily increases the penalties from arm, leg and torso injuries. Reach safety and use Mend to treat the injuries.",
       "contexts": [
         "injury_trauma"
       ],
@@ -2356,7 +2306,7 @@
       "id": "injury_find_medicine",
       "concept_id": "survival.injury_find_medicine",
       "pool": "survival",
-      "text": "Body lists your injuries and the medicine each needs. One medicine per injury. Totems won't save you from any of it.",
+      "text": "Healing HP does not clear injuries. Open your inventory and select Mend. Treatment needs time, not medicine.",
       "contexts": [
         "injury_uncured"
       ],

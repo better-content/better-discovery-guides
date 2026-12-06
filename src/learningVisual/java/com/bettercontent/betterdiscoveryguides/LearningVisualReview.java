@@ -76,7 +76,7 @@ public final class LearningVisualReview {
 
     private static void prepare() throws Exception {
         for (int scale : new int[]{4, 3, 2}) {
-            for (String id : List.of("purity_three", "door_prepare", "body_and_air", "orbit_possible")) {
+            for (String id : List.of("purity_three", "door_prepare", "body_and_air", "other_skies")) {
                 var hint = DeathHints.INSTANCE.all().stream().filter(h -> h.id().equals(id)).findFirst().orElseThrow();
                 frames.add(new Frame("death-" + id + "-scale-" + scale, scale, () -> new DeathHintVisualScreen(hint, false)));
             }

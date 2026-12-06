@@ -4,6 +4,7 @@
     {
       "id": "threads",
       "concept_id": "learning.threads",
+      "sources": ["mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/ThreadClient.java", "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/LearningLibraryScreen.java"],
       "owner": "better-discovery-guides",
       "category": "Discovery",
       "headline": "Using Threads",
@@ -14,7 +15,8 @@
     {
       "id": "hud",
       "concept_id": "survival.hud_visibility",
-      "owner": "better-content-dynamic-survival-hud",
+      "sources": ["mod_source/better-survival-hud/src/main/java/com/bettercontent/bettersurvivalhud/client/hud/DynamicHudController.java"],
+      "owner": "better-survival-hud",
       "category": "Awareness",
       "headline": "Checking Survival Meters",
       "body": "Your survival meters fade when they are stable and surface when they need you. Hold Sneak to bring all of them back and see where you stand.",
@@ -24,7 +26,8 @@
     {
       "id": "water",
       "concept_id": "world.water_made_safe",
-      "owner": "better-content-water-survival",
+      "sources": ["better-content-modpack/config/thirst/common.toml", "mod_source/better-drinking-water/src/main/java/com/bettercontent/betterdrinkingwater/WaterBottleCurio.java", "mod_source/better-drinking-water/src/main/java/com/bettercontent/betterdrinkingwater/SnowMeltHandler.java"],
+      "owner": "better-drinking-water",
       "category": "Hydration",
       "headline": "Drinking Safe Water",
       "body": "Water at purity 3 is safe to drink. Collect rain, melt snow by a campfire, and carry it in bottles - bottles fit Curios slots, so keep some on hand.",
@@ -34,6 +37,7 @@
     {
       "id": "nutrition",
       "concept_id": "survival.hunger_and_nutrition",
+      "sources": ["mod_source/better-survival-physiology/src/main/java/com/bettercontent/bettersurvivalphysiology/nutrition/NativeDietRoster.java", "mod_source/better-survival-physiology/src/main/java/com/bettercontent/bettersurvivalphysiology/nutrition/DietDairySplit.java"],
       "owner": "better-survival-physiology",
       "category": "Nutrition",
       "headline": "Balancing Nutrition",
@@ -44,27 +48,30 @@
     {
       "id": "variety",
       "concept_id": "survival.food_variety",
-      "owner": "slice-of-life-carrot",
+      "sources": ["better-content-modpack/defaultconfigs/solcarrot-server.toml"],
+      "owner": "solcarrot",
       "category": "Health",
       "headline": "Increasing Maximum Health",
-      "body": "Every new food you eat permanently raises your maximum health. Try things you have not eaten before, not just the ones that refill you.",
+      "body": "A new qualifying food counts toward your next variety milestone. Reaching a milestone adds a heart; eating the same food again does not advance the count.",
       "action": "Try a food you have never eaten.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/variety.png"
     },
     {
       "id": "metabolism",
       "concept_id": "survival.metabolic_load",
+      "sources": ["mod_source/better-survival-physiology/src/main/java/com/bettercontent/bettersurvivalphysiology/metabolism/MetabolicMath.java", "mod_source/better-survival-physiology/src/main/java/com/bettercontent/bettersurvivalphysiology/nutrition/NutritionDrain.java"],
       "owner": "better-survival-physiology",
       "category": "Metabolism",
-      "headline": "Sugar and Alcohol",
-      "body": "Sweetness multiplies your unlocked food benefits and sharply raises hunger and nutrition drain. Alcohol dulls movement and work the longer it lasts; too much ends in a blackout.",
-      "action": "Check your nutrition before sweets or a drink.",
+      "headline": "Carbs and Alcohol",
+      "body": "Carbs amplify unlocked food benefits and Alcohol penalties. Higher Carbs also make hunger and nutrients drain faster.",
+      "action": "Check your Carbs before a long trip.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/metabolism.png"
     },
     {
       "id": "temperature",
       "concept_id": "world.body_has_weather",
-      "owner": "better-content-heat-sync",
+      "sources": ["better-content-modpack/config/coldsweat/world.toml", "better-content-modpack/config/coldsweat/item.toml", "mod_source/better-industrial-heat/src/main/kotlin/com/bettercontent/betterindustrialheat/food/FoodEffects.kt"],
+      "owner": "cold-sweat",
       "category": "Climate",
       "headline": "Managing Body Temperature",
       "body": "Your body temperature is not the air temperature. Clothing, shelter, biome, season, and the temperature of your food all move it. Prepare before you travel into hot or cold ground.",
@@ -74,16 +81,18 @@
     {
       "id": "movement",
       "concept_id": "controls.pack_specific_actions",
+      "sources": ["better-content-modpack/options.txt", "mod_source/better-compat-fixes/src/main/java/com/bettercontent/bettercompatfixes/client/ArrowDoubleTapDodgeClient.java"],
       "owner": "better-compat-fixes",
       "category": "Movement",
       "headline": "Movement Controls",
-      "body": "Advanced movement runs on stamina. Fast run is Shift, vault is Mouse 5, dodge is R or, while holding Left Shift and not crouching, a double tap of an arrow key. Each has its own key and its own cost.",
+      "body": "Advanced movement uses stamina. Fast run: {fast_run}. Vault: {vault}. Direct dodge: {dodge}. To dodge without a direct binding, hold Left Shift without crouching and double-tap an arrow key.",
       "action": "Practice the movements on safe ground.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/movement.png"
     },
     {
       "id": "sleep",
       "concept_id": "survival.sleep_and_spawn",
+      "sources": ["mod_source/better-compat-fixes/src/main/java/com/bettercontent/bettercompatfixes/mixin/sleepingoverhaul/MinecraftServerMixin.java"],
       "owner": "better-compat-fixes",
       "category": "Rest",
       "headline": "Sleeping Safely",
@@ -94,36 +103,40 @@
     {
       "id": "deaths_door",
       "concept_id": "survival.deaths_door",
+      "sources": ["mod_source/better-deaths-door/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java", "mod_source/better-deaths-door/src/main/java/com/bettercontent/betterdeathsdoor/state/CatastrophicFall.java"],
       "owner": "better-deaths-door",
       "category": "Recovery",
       "headline": "Death\u2019s Door Is Survivable",
-      "body": "The hit that drops your positive HP to zero leaves you at Death's Door with an injury. You can still move and act. Healing is briefly locked and further hits can kill, so reach safety first; when healing returns, restore HP to regain its buffer.",
-      "action": "Find safety, then open Body from your inventory.",
+      "body": "Most hits that drop you to zero HP leave you at Death's Door with an injury. You can still move and act. Healing is briefly locked and further hits can kill, so reach safety first; when healing returns, restore HP to regain its buffer.",
+      "action": "Get to safety and check your injuries in the inventory.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/deaths_door.png"
     },
     {
       "id": "injury_treatment",
       "concept_id": "survival.injury_treatment",
+      "sources": ["mod_source/better-deaths-door/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java", "mod_source/better-journal-inventory/src/main/java/com/bettercontent/betterjournalinventory/JournalClient.java"],
       "owner": "better-deaths-door",
       "category": "Recovery",
       "headline": "Healing and Treatment Are Separate",
-      "body": "Restoring HP does not remove injuries. Open Body, match medicine to the injury type, and each finished treatment removes one. Repeated hits add trauma that amplifies movement, arm, and torso penalties; trauma expires, injuries do not.",
-      "action": "Open Body and select an injury to treat.",
+      "body": "Healing HP does not remove injuries. Mend treats them one at a time without medicine. Trauma temporarily increases arm, leg and torso penalties; waiting for trauma to expire does not mend an injury.",
+      "action": "Open your inventory and select Mend.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/injury_treatment.png"
     },
     {
       "id": "life",
       "concept_id": "powers.life_becomes_capable",
-      "owner": "better-content-rpg-stats",
+      "sources": ["mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/data/PlayerStats.kt"],
+      "owner": "better-rpg-progression",
       "category": "Growth",
       "headline": "Spending Life Points",
-      "body": "Life stat choices are permanent for this life and reset on death. Constitution, for example, reduces hunger, thirst, and stamina use. Read each stat before you spend.",
+      "body": "Committed Life points cannot be refunded during this life. Death clears your spent and unspent points but keeps your auto-allocation plan.",
       "action": "Review the effects before applying your points.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/life.png"
     },
     {
       "id": "seasons",
       "concept_id": "world.seasons_turn_work",
+      "sources": ["better-content-modpack/config/sereneseasons/fertility.toml", "mod_source/better-seasonal-trees/src/main"],
       "owner": "compat.sereneseasons",
       "category": "Seasons",
       "headline": "Seasonal Farming",
@@ -134,6 +147,7 @@
     {
       "id": "weather",
       "concept_id": "world.weather_has_momentum",
+      "sources": ["better-content-modpack/config/Weather2/Storm.toml"],
       "owner": "compat.weather2",
       "category": "Weather",
       "headline": "Preparing for Storms",
@@ -144,6 +158,7 @@
     {
       "id": "pollution",
       "concept_id": "world.pollution_transport",
+      "sources": ["better-content-modpack/config/adpother/Emitters", "better-content-modpack/config/adpother/Impacts", "better-content-modpack/config/adpother/Respirators"],
       "owner": "compat.pollution-of-the-realms",
       "category": "Industry",
       "headline": "Managing Pollution",
@@ -154,6 +169,7 @@
     {
       "id": "physics",
       "concept_id": "building.structural_support",
+      "sources": ["better-content-modpack/config/rbp/rbp-common.toml", "better-content-modpack/config/rbp/block_definitions"],
       "owner": "compat.realistic-block-physics",
       "category": "Building",
       "headline": "Supporting Buildings",
@@ -164,6 +180,7 @@
     {
       "id": "plonk",
       "concept_id": "controls.place_item_displays",
+      "sources": ["better-content-modpack/mods/plonk.pw.toml", "better-content-modpack/options.txt"],
       "owner": "plonk",
       "requires_mod": "plonk",
       "category": "Building",
@@ -175,10 +192,11 @@
     {
       "id": "campaigns",
       "concept_id": "fragility.army_walks_toward_you",
-      "owner": "better-content-pillager-campaigns",
+      "sources": ["mod_source/better-pillager-campaigns/src/main/kotlin/com/bettercontent/betterpillagercampaigns/system/InvasionRuntime.kt"],
+      "owner": "better-pillager-campaigns",
       "category": "Threats",
       "headline": "Pillager Assault Warnings",
-      "body": "Pillager scouts show up far more often than full assaults. When an assault is coming you hear about it in advance - time to gather allies, fortify the approaches, and reach shelter.",
+      "body": "A scouting party is not a full assault. An assault warning gives you time to reach shelter, gather supplies and prepare your defenses.",
       "action": "Prepare defenses when an assault is announced.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/campaigns.png"
     }

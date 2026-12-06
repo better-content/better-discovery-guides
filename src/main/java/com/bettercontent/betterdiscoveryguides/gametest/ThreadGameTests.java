@@ -17,32 +17,34 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("better_discovery_guides")
 @PrefixGameTestTemplate(false)
 public final class ThreadGameTests {
-    private static final String CARD = "manual_work";
-    private static final String EPISODE = "gametest:manual-work-a";
+    private static final String CARD = "maintain_tinkers_tool";
+    private static final String TYPE = "tinkers_tool_low";
+    private static final String VALUE = "first";
+    private static final String EPISODE = "gametest:tool-low-a";
 
     @GameTest(template = "empty") public static void committed_outcome_immediately_discovers(GameTestHelper h) {
         withPlayer(h, p -> {
-            ThreadSignals.emit(p, "create_manual_complete", "hand_crank", EPISODE);
+            ThreadSignals.emit(p, TYPE, VALUE, EPISODE);
             var state = ThreadPlayerState.get(p);
             h.assertTrue(state.known.contains(CARD) && state.unread.contains(CARD) && state.discovered.contains(CARD),
-                "One committed manual work must immediately teach the complete card");
+                "One low-tool event must immediately teach the complete card");
             h.assertTrue(state.generationCounts.getOrDefault(CARD, 0) == 1, "Discovery must credit once");
         });
     }
 
     @GameTest(template = "empty") public static void setup_and_invalid_evidence_do_not_discover(GameTestHelper h) {
         withPlayer(h, p -> {
-            ThreadSignals.emit(p, "create_manual_complete", "wrong_machine", EPISODE);
-            ThreadSignals.emit(p, "create_manual_complete", "hand_crank", null);
+            ThreadSignals.emit(p, TYPE, "wrong_value", EPISODE);
+            ThreadSignals.emit(p, TYPE, VALUE, null);
             h.assertFalse(ThreadPlayerState.get(p).known.contains(CARD), "Wrong operation and uncorrelated claims cannot discover");
         });
     }
 
     @GameTest(template = "empty") public static void duplicate_delivery_counts_once(GameTestHelper h) {
         withPlayer(h, p -> {
-            ThreadSignals.emit(p, "create_manual_complete", "hand_crank", EPISODE);
-            ThreadSignals.emit(p, "create_manual_complete", "hand_crank", EPISODE);
-            ThreadSignals.emit(p, "create_manual_complete", "hand_crank", "gametest:manual-work-b");
+            ThreadSignals.emit(p, TYPE, VALUE, EPISODE);
+            ThreadSignals.emit(p, TYPE, VALUE, EPISODE);
+            ThreadSignals.emit(p, TYPE, VALUE, "gametest:tool-low-b");
             h.assertTrue(ThreadPlayerState.get(p).generationCounts.getOrDefault(CARD, 0) == 1,
                 "Repeated delivery in one generation must not inflate history");
         });
@@ -53,11 +55,11 @@ public final class ThreadGameTests {
         var first = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "thread-owner-a"));
         var second = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "thread-owner-b"));
         try {
-            ThreadSignals.emit(first.server, first.getUUID(), "create_manual_complete", "hand_crank", EPISODE, "First player's work");
+            ThreadSignals.emit(first.server, first.getUUID(), TYPE, VALUE, EPISODE, "First player's tool");
             h.assertTrue(ThreadPlayerState.get(first).known.contains(CARD), "First owner must receive credit");
             h.assertFalse(ThreadPlayerState.get(second).known.contains(CARD), "Other owner must not inherit discovery");
             h.assertTrue(ThreadPlayerState.get(second).pendingNotices.isEmpty(), "Other owner must not inherit pending notice");
-            ThreadSignals.emit(second.server, second.getUUID(), "create_manual_complete", "hand_crank", EPISODE, "Second player's work");
+            ThreadSignals.emit(second.server, second.getUUID(), TYPE, VALUE, EPISODE, "Second player's tool");
             ThreadPlayerState.forget(first);
             ThreadPlayerState.forget(second);
             h.assertTrue(ThreadPlayerState.get(first).generationCounts.getOrDefault(CARD, 0) == 1,
@@ -73,7 +75,7 @@ public final class ThreadGameTests {
 
     @GameTest(template = "empty") public static void offline_success_survives_reload(GameTestHelper h) {
         withPlayer(h, p -> {
-            ThreadSignals.emit(p.server, p.getUUID(), "create_manual_complete", "hand_crank", EPISODE, "Hand crank work completed");
+            ThreadSignals.emit(p.server, p.getUUID(), TYPE, VALUE, EPISODE, "Tool durability ran low");
             var state = ThreadPlayerState.get(p);
             h.assertTrue(state.pendingNotices.contains(CARD), "Offline notice must be durable");
             state.markRead(CARD);
@@ -82,19 +84,19 @@ public final class ThreadGameTests {
             var restored = ThreadPlayerState.get(p);
             h.assertTrue(restored.known.contains(CARD) && !restored.unread.contains(CARD)
                 && restored.pendingNotices.contains(CARD), "History and pending notice must survive cache eviction");
-            h.assertTrue("Hand crank work completed".equals(restored.contexts.get(CARD)), "Context must survive reload");
+            h.assertTrue("Tool durability ran low".equals(restored.contexts.get(CARD)), "Context must survive reload");
         });
     }
 
     @GameTest(template = "empty") public static void removed_signals_and_straw_do_not_award(GameTestHelper h) {
         withPlayer(h, p -> {
-            for (String[] signal : new String[][]{{"spirit_acquired","first"},{"depth_pressure","started"},{"trace_return","own_old_trace"},{"deaths_door","entered"},{"straw_acquired","first"}})
+            for (String[] signal : new String[][]{{"spirit_acquired","first"},{"depth_pressure","started"},{"trace_return","own_old_trace"},{"deaths_door","entered"},{"straw_acquired","first"},
+                    {"depth_warning","committed"},{"spirit_market_contact","first"},{"create_manual_complete","hand_crank"}})
                 ThreadSignals.emit(p,signal[0],signal[1],"gametest:cut:"+signal[0]);
             h.assertTrue(ThreadPlayerState.get(p).known.isEmpty(),"Removed signals cannot discover");
             h.assertTrue(ThreadPlayerState.get(p).pendingNotices.isEmpty(),"Removed signals cannot queue notices");
-            ThreadSignals.emit(p,"depth_warning","committed","gametest:warning");
-            ThreadSignals.emit(p,"spirit_market_contact","first","gametest:market");
-            h.assertTrue(ThreadPlayerState.get(p).known.containsAll(java.util.Set.of("cave_warning","trading_spirits")),"Surviving adapters still teach");
+            ThreadSignals.emit(p, TYPE, VALUE, EPISODE);
+            h.assertTrue(ThreadPlayerState.get(p).known.contains(CARD), "The surviving adapter still teaches");
         });
     }
 

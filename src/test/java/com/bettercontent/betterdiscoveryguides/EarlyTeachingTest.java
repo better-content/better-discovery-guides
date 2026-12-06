@@ -50,25 +50,40 @@ final class EarlyTeachingTest {
             .getAsJsonObject().getAsJsonArray("cards");
         var ids = new java.util.HashSet<String>();
         authored.forEach(row -> ids.add(row.getAsJsonObject().get("id").getAsString()));
-        assertEquals(Set.copyOf(ThreadArt.IDS),ids); assertEquals(45,ids.size());
+        assertEquals(Set.copyOf(ThreadArt.IDS),ids); assertEquals(7,ids.size());
         assertTrue(java.util.Collections.disjoint(ids,Set.of("spirits_are_materials","underground_pressure_builds","returned_traces","deaths_door")));
         var types=ThreadArt.BY_ID.values().stream().flatMap(d->d.discoveryRoutes().stream()).map(ThreadDefinition.Route::type).collect(Collectors.toSet());
-        assertTrue(java.util.Collections.disjoint(types,Set.of("spirit_acquired","depth_pressure","trace_return","deaths_door","straw_acquired")));
-        assertTrue(types.containsAll(Set.of("depth_warning","spirit_market_contact")));
-        assertEquals("Race the Font’s Clock",ThreadArt.BY_ID.get("font_trip_time_budget").title());
-        assertEquals("Font Clock",ThreadArt.BY_ID.get("font_trip_time_budget").shortTitle());
+        assertTrue(java.util.Collections.disjoint(types,Set.of("spirit_acquired","depth_pressure","trace_return","deaths_door","straw_acquired","depth_warning","spirit_market_contact")));
+        assertFalse(ThreadArt.BY_ID.containsKey("font_trip_time_budget"));
     }
-    @Test void removingDefinitionsDoesNotEraseReadHistory() {
-        var state=new ThreadPlayerState();
-        // Simulate a prior release's saved, already-read retired card.
-        state.known.add("deaths_door"); state.discovered.add("deaths_door");
-        state.generationCounts.put("deaths_door",1); state.discoveryOrder.put("deaths_door",1L);
-        state.discover("first_hand_axe","native","keep:1","",0); state.markRead("first_hand_axe");
-        var restored=ThreadPlayerState.fromTag(state.toTag());
-        assertEquals(state.known,restored.known); assertEquals(state.unread,restored.unread);
-        assertTrue(restored.known.contains("deaths_door")); assertFalse(restored.unread.contains("deaths_door"));
-        assertFalse(ThreadDefinitions.INSTANCE.contains("deaths_door"));
-        assertTrue(ThreadDefinitions.INSTANCE.contains("first_hand_axe"));
-        assertEquals(java.util.List.of("first_hand_axe"),ThreadDefinitions.INSTANCE.known(restored).stream().map(ThreadDefinition::id).toList());
+    @Test void onlyTheSevenSelectedCardsAreActive() {
+        var catalogue = ThreadDefinitions.INSTANCE;
+        assertEquals(java.util.List.of("choose_return_point", "first_hand_axe", "start_tinkers_tools",
+            "make_backpack", "transplanted_cultivar", "maintain_tinkers_tool", "find_dimensional_font"),
+            catalogue.all().stream().map(ThreadDefinition::id).toList());
+        var state = new ThreadPlayerState();
+        for (var id : ThreadArt.IDS) {
+            boolean active = catalogue.all().stream().anyMatch(d -> d.id().equals(id));
+            assertEquals(active, catalogue.contains(id), id);
+            assertEquals(active, state.discover(id, "native", "test:1", "", 0), id);
+        }
+    }
+    @Test void reloadDropsRetiredHistoryButPreservesRemainingCards() {
+        var state = new ThreadPlayerState();
+        state.known.addAll(Set.of("deaths_door", "manual_work"));
+        state.discovered.add("manual_work");
+        state.unread.add("manual_work");
+        state.pendingNotices.add("manual_work");
+        state.generationCounts.put("manual_work", 2);
+        state.discover("first_hand_axe", "native", "keep:1", "", 0);
+        state.markRead("first_hand_axe");
+        var restored = ThreadPlayerState.fromTag(state.toTag());
+        assertEquals(Set.of("first_hand_axe"), restored.known);
+        assertTrue(restored.unread.isEmpty());
+        assertEquals(Set.of("first_hand_axe"), restored.discovered);
+        assertEquals(Set.of("first_hand_axe"), restored.pendingNotices);
+        assertEquals(Set.of("first_hand_axe"), restored.generationCounts.keySet());
+        assertFalse(restored.discover("manual_work", "native", "cut:1", "", 0));
+        assertEquals(java.util.List.of("first_hand_axe"), ThreadDefinitions.INSTANCE.known(restored).stream().map(ThreadDefinition::id).toList());
     }
 }

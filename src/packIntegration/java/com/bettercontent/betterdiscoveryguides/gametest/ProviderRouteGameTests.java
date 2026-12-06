@@ -30,7 +30,7 @@ public final class ProviderRouteGameTests {
         withPlayer(h, p -> {
             MinecraftForge.EVENT_BUS.post(new CavePressureStartedEvent(p, 21));
             MinecraftForge.EVENT_BUS.post(new CaveWarningEvent(p, UUID.randomUUID(), BlockPos.ZERO));
-            known(h, p, "underground_pressure_builds", "cave_warning");
+            notAwarded(h, p, "underground_pressure_builds", "cave_warning");
         });
     }
 
@@ -39,7 +39,8 @@ public final class ProviderRouteGameTests {
             MinecraftForge.EVENT_BUS.post(new WildVegetableDropEvent(p, BlockPos.ZERO));
             MinecraftForge.EVENT_BUS.post(new CultivarHarvestEvent(p.serverLevel(), p.getUUID(), BlockPos.ZERO,
                 "test_cultivar", UUID.randomUUID()));
-            known(h, p, "bring_planting_stock_home", "transplanted_cultivar");
+            notAwarded(h, p, "bring_planting_stock_home");
+            known(h, p, "transplanted_cultivar");
         });
     }
 
@@ -47,7 +48,7 @@ public final class ProviderRouteGameTests {
         withPlayer(h, p -> {
             MinecraftForge.EVENT_BUS.post(new FoodThermalEpisodeEvent(p,
                 new ResourceLocation("minecraft", "apple"), "gametest:frozen", FoodThermalEpisodeEvent.Stage.FROZEN_USE_REJECTED));
-            known(h, p, "frozen_food");
+            notAwarded(h, p, "frozen_food");
         });
     }
 
@@ -55,7 +56,7 @@ public final class ProviderRouteGameTests {
         withPlayer(h, p -> {
             MinecraftForge.EVENT_BUS.post(new MetabolicDiscoveryEvent(p,
                 MetabolicDiscoveryEvent.Kind.SUGAR_CRASH, "Confirmed tempo crash"));
-            known(h, p, "sugar_crash");
+            notAwarded(h, p, "sugar_crash");
         });
     }
 
@@ -63,7 +64,7 @@ public final class ProviderRouteGameTests {
         withPlayer(h, p -> {
             MinecraftForge.EVENT_BUS.post(new SpiritAcquiredEvent(p,
                 new ResourceLocation("malum", "arcane_spirit"), 1, UUID.randomUUID()));
-            known(h, p, "spirits_are_materials");
+            notAwarded(h, p, "spirits_are_materials");
         });
     }
 
@@ -72,12 +73,20 @@ public final class ProviderRouteGameTests {
             MinecraftForge.EVENT_BUS.post(new FontEnterEvent(p, UUID.randomUUID(),
                 new ResourceLocation("better_dimension_fonts", "test_font"), p.serverLevel().dimension(),
                 new ResourceLocation("better_dimension_fonts", "test_aggregate")));
-            known(h, p, "font_travel");
+            notAwarded(h, p, "font_travel");
         });
     }
 
     private static void known(GameTestHelper h, ServerPlayer p, String... ids) {
         for (String id : ids) h.assertTrue(ThreadPlayerState.get(p).known.contains(id), "Expected provider route " + id);
+    }
+
+    private static void notAwarded(GameTestHelper h, ServerPlayer p, String... ids) {
+        var state = ThreadPlayerState.get(p);
+        for (String id : ids) {
+            h.assertFalse(state.known.contains(id), "Retired provider card must not be awarded: " + id);
+            h.assertFalse(state.pendingNotices.contains(id), "Retired provider card must not queue a notice: " + id);
+        }
     }
 
     private static void withPlayer(GameTestHelper h, Consumer<ServerPlayer> scenario) {
