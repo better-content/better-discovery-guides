@@ -1,0 +1,551 @@
+{
+  "loading_briefs/campaigns": {
+    "crop": [
+      596,
+      596,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/deaths_door": {
+    "crop": [
+      1187,
+      596,
+      582,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/hud": {
+    "crop": [
+      596,
+      5,
+      581,
+      285
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/injury_treatment": {
+    "crop": [
+      5,
+      5,
+      581,
+      285
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/life": {
+    "crop": [
+      596,
+      5,
+      581,
+      285
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/metabolism": {
+    "crop": [
+      596,
+      300,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/movement": {
+    "crop": [
+      5,
+      596,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/nutrition": {
+    "crop": [
+      1187,
+      5,
+      582,
+      285
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/physics": {
+    "crop": [
+      1187,
+      300,
+      582,
+      286
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/plonk": {
+    "crop": [
+      5,
+      596,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/pollution": {
+    "crop": [
+      596,
+      300,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/seasons": {
+    "crop": [
+      1187,
+      5,
+      582,
+      285
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "loading_briefs/sleep": {
+    "crop": [
+      596,
+      596,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/temperature": {
+    "crop": [
+      1187,
+      300,
+      582,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/threads": {
+    "crop": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "sheet": "raw/lesson_threads_redo.png"
+  },
+  "loading_briefs/variety": {
+    "crop": [
+      5,
+      300,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_01.png"
+  },
+  "loading_briefs/weather": {
+    "crop": [
+      5,
+      300,
+      581,
+      286
+    ],
+    "sheet": "raw/lesson_02.png"
+  },
+  "menu_sketches/controls_pack_specific_actions": {
+    "crop": [
+      5,
+      5,
+      758,
+      502
+    ],
+    "sheet": "raw/menu_01.png"
+  },
+  "menu_sketches/crafting_emi_authority": {
+    "crop": [
+      773,
+      5,
+      758,
+      502
+    ],
+    "sheet": "raw/menu_01.png"
+  },
+  "menu_sketches/economy_spirits_remember_kills": {
+    "crop": [
+      5,
+      517,
+      758,
+      502
+    ],
+    "sheet": "raw/menu_01.png"
+  },
+  "menu_sketches/fragility_army_walks_toward_you": {
+    "crop": [
+      773,
+      517,
+      758,
+      502
+    ],
+    "sheet": "raw/menu_01.png"
+  },
+  "menu_sketches/fragility_copy_outlives_work": {
+    "crop": [
+      5,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/fragility_world_can_be_condensed": {
+    "crop": [
+      517,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/learning_threads": {
+    "crop": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "sheet": "raw/menu_learning_threads_redo.png"
+  },
+  "menu_sketches/powers_doors_borrow_worlds": {
+    "crop": [
+      5,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/powers_life_becomes_capable": {
+    "crop": [
+      517,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/powers_power_needs_anchor": {
+    "crop": [
+      1029,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/powers_reality_has_grammar": {
+    "crop": [
+      5,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/powers_relics_remember_wearers": {
+    "crop": [
+      517,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/survival_door_prepare": {
+    "crop": [
+      1029,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_02.png"
+  },
+  "menu_sketches/survival_food_thermal_state": {
+    "crop": [
+      5,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/survival_hazard_preparation": {
+    "crop": [
+      517,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/survival_hunger_and_nutrition": {
+    "crop": [
+      1029,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/survival_injury_treatment_prepare": {
+    "crop": [
+      5,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_chemistry_remembers_sequence": {
+    "crop": [
+      517,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_hands_learn_repair": {
+    "crop": [
+      1029,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_heat_go_somewhere": {
+    "crop": [
+      5,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_leave_atmosphere": {
+    "crop": [
+      517,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_machines_can_remember": {
+    "crop": [
+      1029,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_03.png"
+  },
+  "menu_sketches/works_motion_becomes_industry": {
+    "crop": [
+      5,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/works_precision_has_rhythm": {
+    "crop": [
+      517,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/works_pressure_changes_matter": {
+    "crop": [
+      1029,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/works_rail_beetle": {
+    "crop": [
+      5,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/works_train_fuel": {
+    "crop": [
+      517,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/works_transmission_loss": {
+    "crop": [
+      1029,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/world_body_has_weather": {
+    "crop": [
+      5,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/world_bumblezone_cultivars": {
+    "crop": [
+      517,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/world_chemical_exposure": {
+    "crop": [
+      1029,
+      687,
+      502,
+      332
+    ],
+    "sheet": "raw/menu_04.png"
+  },
+  "menu_sketches/world_roads_make_neighbours": {
+    "crop": [
+      5,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "menu_sketches/world_seasons_turn_work": {
+    "crop": [
+      517,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "menu_sketches/world_stone_makes_promises": {
+    "crop": [
+      1029,
+      5,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "menu_sketches/world_water_made_safe": {
+    "crop": [
+      5,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "menu_sketches/world_weather_has_momentum": {
+    "crop": [
+      517,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "menu_sketches/world_world_remembers": {
+    "crop": [
+      1029,
+      346,
+      502,
+      331
+    ],
+    "sheet": "raw/menu_05.png"
+  },
+  "threads/choose_return_point": {
+    "crop": [
+      5,
+      5,
+      331,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/find_dimensional_font": {
+    "crop": [
+      5,
+      1029,
+      331,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/first_hand_axe": {
+    "crop": [
+      346,
+      5,
+      331,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/maintain_tinkers_tool": {
+    "crop": [
+      687,
+      517,
+      332,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/make_backpack": {
+    "crop": [
+      5,
+      517,
+      331,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/start_tinkers_tools": {
+    "crop": [
+      687,
+      5,
+      332,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  },
+  "threads/transplanted_cultivar": {
+    "crop": [
+      346,
+      517,
+      331,
+      502
+    ],
+    "sheet": "raw/cards_01.png"
+  }
+}
