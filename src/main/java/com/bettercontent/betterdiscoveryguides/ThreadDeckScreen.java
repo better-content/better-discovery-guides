@@ -1,5 +1,7 @@
 package com.bettercontent.betterdiscoveryguides;
 
+import static com.bettercontent.gameplaynotices.BetterUiTheme.*;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -58,8 +60,8 @@ public class ThreadDeckScreen extends Screen {
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         hoveredItem=ItemStack.EMPTY;
         hoveredRecipe="";
-        renderBackground(g);g.fill(0,0,width,height,0xEF101412);
-        g.drawCenteredString(font,"THREADS",width/2,10,0xFFF0E5CE);
+        renderBackground(g);g.fill(0,0,width,height,withAlpha(BACKGROUND,0xef));
+        g.drawCenteredString(font,"THREADS",width/2,10,HEADING);
         doorwayButton.visible=continueButton.visible=false;
         renderTabs(g);
         if(detail)renderDetail(g,mx,my);else renderJournal(g);
@@ -69,30 +71,31 @@ public class ThreadDeckScreen extends Screen {
     private void renderTabs(GuiGraphics g){
         int total=Math.min(width-16,560),cell=total/4,start=(width-cell*4)/2;
         for(int i=0;i<8;i++){var t=i==0?null:ThreadTopic.values()[i-1];int x=start+(i%4)*cell,y=24+(i/4)*20;
-            int color=t==null?0x716346:t.color();g.fill(x,y,x+cell-2,y+18,((t==topic?0xD0:0x66)<<24)|color);
-            g.drawCenteredString(font,capital(t==null?"all":t.id()),x+(cell-2)/2,y+5,0xFFFFFFFF);
+            g.fill(x,y,x+cell-2,y+18,t==topic?SELECTED_SURFACE:SURFACE);
+            g.fill(x,y+17,x+cell-2,y+18,t==topic?SELECTION:BORDER);
+            g.drawCenteredString(font,capital(t==null?"all":t.id()),x+(cell-2)/2,y+5,TEXT);
         }
     }
     private void renderJournal(GuiGraphics g){
         long current=cards.stream().filter(ThreadNetwork.Card::discovered).count(),unread=cards.stream().filter(this::unread).count();
-        g.drawCenteredString(font,Component.translatable("screen.better_discovery_guides.journal_status",current,cards.size(),unread),width/2,68,0xFFBAB8AB);
-        var list=visible();if(list.isEmpty()){g.drawCenteredString(font,"Discoveries appear here when their events happen.",width/2,TOP+24,0xFFBAB8AB);return;}
+        g.drawCenteredString(font,Component.translatable("screen.better_discovery_guides.journal_status",current,cards.size(),unread),width/2,68,MUTED_TEXT);
+        var list=visible();if(list.isEmpty()){g.drawCenteredString(font,"Discoveries appear here when their events happen.",width/2,TOP+24,MUTED_TEXT);return;}
         scrollRow=Math.max(0,Math.min(scrollRow,Math.max(0,totalRows()-visibleRows())));
         int cell=(width-24)/columns(),start=(width-cell*columns())/2;
         for(int i=0;i<list.size();i++){int row=i/columns()-scrollRow;if(row<0||row>=visibleRows())continue;
             var c=list.get(i);int x=start+(i%columns())*cell,y=TOP+row*ROW_HEIGHT;
-            if(unread(c))g.fill(x,y,x+cell-2,y+ROW_HEIGHT-2,0x28C6A15B);
-            if(c.id().equals(selectedId))g.fill(x,y+ROW_HEIGHT-3,x+cell-3,y+ROW_HEIGHT-2,0xFFC6A15B);
-            if(unread(c))ThreadClient.renderSealedPlate(g,x+3,y+3,16,24,ThreadTopic.parse(c.topic()).color(),ThreadClient.ARCHIVE_GOLD,c.id().hashCode(),true);
+            if(unread(c))g.fill(x,y,x+cell-2,y+ROW_HEIGHT-2,withAlpha(BORDER,0x28));
+            if(c.id().equals(selectedId))g.fill(x,y+ROW_HEIGHT-3,x+cell-3,y+ROW_HEIGHT-2,SELECTION);
+            if(unread(c))ThreadClient.renderSealedPlate(g,x+3,y+3,16,24,ThreadTopic.parse(c.topic()).color(),BORDER,c.id().hashCode(),true);
             else ThreadClient.renderArt(g,ThreadClient.layer(c.art(),"thumb"),x+3,y+3,16,24);
-            g.drawString(font,fit(c.title(),cell-34),x+26,y+5,0xFFF0E5CE,false);
-            g.drawString(font,capital(c.topic())+(unread(c)?" · Unread":" · "+c.generationCount()+" generation"+(c.generationCount()==1?"":"s")),x+26,y+18,0xFFBAB8AB,false);
+            g.drawString(font,fit(c.title(),cell-34),x+26,y+5,TEXT,false);
+            g.drawString(font,capital(c.topic())+(unread(c)?" · Unread":" · "+c.generationCount()+" generation"+(c.generationCount()==1?"":"s")),x+26,y+18,MUTED_TEXT,false);
         }
-        g.drawCenteredString(font,Component.translatable("screen.better_discovery_guides.reader_controls", ThreadClient.readerBinding()),width/2,height-10,0xFFBAB8AB);
+        g.drawCenteredString(font,Component.translatable("screen.better_discovery_guides.reader_controls", ThreadClient.readerBinding()),width/2,height-10,MUTED_TEXT);
     }
     private void renderDetail(GuiGraphics g,int mx,int my){
         var c=current();if(c==null)return;var l=detailLayout(width,height);
-        g.drawString(font,"‹ Journal",12,68,0xFFB6A98D,false);
+        g.drawString(font,"‹ Journal",12,68,MUTED_TEXT,false);
         g.fill(l.cardX()-2,l.cardY()-2,l.cardX()+l.cardWidth()+2,l.cardY()+l.cardHeight()+2,0xFF000000|ThreadTopic.parse(c.topic()).color());
         ThreadClient.renderArt(g,c.art(),l.cardX(),l.cardY(),l.cardWidth(),l.cardHeight());
         if(c.art().endsWith("/art_pending.png")) {
@@ -100,14 +103,14 @@ public class ThreadDeckScreen extends Screen {
             g.drawCenteredString(font, "ART PENDING", l.cardX()+l.cardWidth()/2, l.cardY()+l.cardHeight()-16, 0xFFFF00FF);
         }
         var text=new ReadingText(font,l.panelWidth()-8,true);
-        text.add("FIELD NOTE / "+c.topic().toUpperCase(Locale.ROOT),0xFFC6A15B);text.add(c.title(),0xFFF0E5CE);text.gap();
-        text.add("WHAT HAPPENED",0xFFC6A15B);text.add(c.event(),0xFFF0E5CE);
-        if(!c.context().isEmpty())text.add(c.context(),0xFFBAB8AB);
-        text.gap();text.add("WHY",0xFFC6A15B);text.add(c.cause(),0xFFF0E5CE);
-        text.gap();text.add("WHAT YOU CAN DO",0xFFC6A15B);text.add(c.action(),0xFFF0E5CE);
-        text.gap();text.add("Discovered in "+c.generationCount()+" generation"+(c.generationCount()==1?"":"s")+(c.discovered()?" · This generation":""),0xFFBAB8AB);
+        text.add("FIELD NOTE / "+c.topic().toUpperCase(Locale.ROOT),HEADING);text.add(c.title(),TEXT);text.gap();
+        text.add("WHAT HAPPENED",HEADING);text.add(c.event(),TEXT);
+        if(!c.context().isEmpty())text.add(c.context(),MUTED_TEXT);
+        text.gap();text.add("WHY",HEADING);text.add(c.cause(),TEXT);
+        text.gap();text.add("WHAT YOU CAN DO",HEADING);text.add(c.action(),TEXT);
+        text.gap();text.add("Discovered in "+c.generationCount()+" generation"+(c.generationCount()==1?"":"s")+(c.discovered()?" · This generation":""),MUTED_TEXT);
         var items=c.recipeItems();
-        if(!items.isEmpty()){text.gap();text.add("ITEMS · EMI RECIPE / USES",0xFFC6A15B);text.gap();}
+        if(!items.isEmpty()){text.gap();text.add("ITEMS · EMI RECIPE / USES",HEADING);text.gap();}
         doorwayButton.visible=ThreadDoorways.available(c);doorwayButton.setMessage(ThreadDoorways.label(c));
         int footer=doorwayButton.visible?24:0;
         doorwayButton.setX(l.detailsX());doorwayButton.setY(l.cardY()+l.cardHeight()-20);doorwayButton.setWidth(l.panelWidth());

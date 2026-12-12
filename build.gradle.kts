@@ -107,7 +107,6 @@ val betterContentApiJars = files(
     betterContentJar("better-magic-chunk-anchors", "better-magic-chunk-anchors-0.1.0.jar"),
     betterContentJar("better-spirit-commerce", "better-spirit-commerce-1.0.1.jar"),
     betterContentJar("better-industrial-heat", "better-industrial-heat-0.1.0.jar"),
-    betterContentJar("better-settlement-roads", "better-settlement-roads-0.1.0.jar"),
     betterContentJar("better-drinking-water", "better-drinking-water-1.1.0.jar"),
     betterContentJar("better-compat-fixes", "better-compat-fixes-0.1.9.jar"),
     betterContentJar("better-player-traces", "better-player-traces-0.1.0.jar"),

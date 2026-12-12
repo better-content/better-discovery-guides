@@ -9,6 +9,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class DeathHintsTest {
     private List<DeathHint> catalogue() throws Exception{return DeathHints.parse(JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/better_discovery_guides/death_hints/catalogue.json"))).getAsJsonObject());}
+    @Test void catalogueSizeIsDeterminedByItsRows() throws Exception {
+        var root = JsonParser.parseString(Files.readString(Path.of(
+            "src/main/resources/assets/better_discovery_guides/death_hints/catalogue.json"))).getAsJsonObject();
+        var first = root.getAsJsonArray("hints").get(0);
+        var rows = new com.google.gson.JsonArray();
+        root.add("hints", rows);
+        assertTrue(DeathHints.parse(root).isEmpty());
+        rows.add(first);
+        assertEquals(List.of(DeathHint.parse(first.getAsJsonObject())), DeathHints.parse(root));
+    }
     @Test void allTipsHaveExplicitSurfaceAndAuthoritativeRequirements() throws Exception {
         var all=catalogue();assertFalse(all.isEmpty());
         assertEquals(all.size(),all.stream().map(DeathHint::id).distinct().count());

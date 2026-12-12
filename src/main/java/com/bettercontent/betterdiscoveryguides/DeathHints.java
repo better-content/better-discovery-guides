@@ -40,7 +40,6 @@ final class DeathHints {
             if (!ids.add(hint.id())) throw new IllegalArgumentException("Duplicate advice: " + hint.id());
             hints.add(hint);
         }
-        if (hints.size() != 127) throw new IllegalArgumentException("Expected 127 packaged tips");
         return List.copyOf(hints);
     }
 }

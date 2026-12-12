@@ -1666,23 +1666,6 @@
       ]
     },
     {
-      "id": "follow_roads",
-      "concept_id": "world.roads_make_neighbours",
-      "pool": "discovery",
-      "text": "Roads link settlements through the wilderness, and following one is a good way to find somewhere new.",
-      "contexts": [],
-      "required_mods": [
-        "better_settlement_roads"
-      ],
-      "requirements": [],
-      "sources": [
-        "mod_source/better-settlement-roads/src/main/kotlin/com/bettercontent/bettersettlementroads/runtime/RoadJourneyTracker.kt"
-      ],
-      "surfaces": [
-        "menu"
-      ]
-    },
-    {
       "id": "spirit_markets",
       "concept_id": "economy.spirits_remember_kills",
       "pool": "discovery",

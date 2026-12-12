@@ -7,7 +7,6 @@ import com.bettercontent.betterindustrialheat.api.event.BodyTemperatureEpisodeEv
 import com.bettercontent.betterindustrialheat.api.event.FoodThermalEpisodeEvent;
 import com.bettercontent.betterrpgprogression.api.event.LifeAllocationEvent;
 import com.bettercontent.betteroregeology.api.event.DepositSurveyEvent;
-import com.bettercontent.bettersettlementroads.api.event.RoadJourneyEvent;
 import com.bettercontent.bettersurvivalphysiology.api.event.NutritionEpisodeEvent;
 import com.bettercontent.betterdrinkingwater.api.event.WaterSafetyEvent;
 import org.junit.jupiter.api.Test;
@@ -30,11 +29,7 @@ final class BetterContentEventMappingTest {
     }
 
     @Test
-    void mapsEveryJourneyAndPlayerStateStage() {
-        assertEquals(evidence("road_enter", "wilderness"),
-            SettlementRoadThreads.evidence(RoadJourneyEvent.Stage.ENTERED_WILDERNESS));
-        assertEquals(evidence("road_arrival", "settlement"),
-            SettlementRoadThreads.evidence(RoadJourneyEvent.Stage.ARRIVED_SETTLEMENT));
+    void mapsEveryPlayerStateStage() {
         assertEquals(evidence("life_allocation", "available"),
             RpgStatsThreads.evidence(LifeAllocationEvent.State.AVAILABLE));
         assertEquals(evidence("life_allocation", "spent"),

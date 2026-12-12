@@ -1,5 +1,7 @@
 package com.bettercontent.betterdiscoveryguides;
 
+import static com.bettercontent.gameplaynotices.BetterUiTheme.*;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -84,21 +86,21 @@ final class LearningLibraryScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
-        graphics.fill(0, 0, width, height, 0xEF101412);
-        graphics.drawCenteredString(font, detail ? "THREADS · LESSON" : "THREADS · LESSONS", width / 2, 14, 0xFFF0E5CE);
+        graphics.fill(0, 0, width, height, withAlpha(BACKGROUND, 0xef));
+        graphics.drawCenteredString(font, detail ? "THREADS · LESSON" : "THREADS · LESSONS", width / 2, 14, HEADING);
         if (detail) renderDetail(graphics);
         else renderList(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     private void renderList(GuiGraphics graphics) {
-        graphics.drawCenteredString(font, "Spoiler-free fundamentals · all lessons available", width / 2, 34, 0xFFBAB8AB);
+        graphics.drawCenteredString(font, "Spoiler-free fundamentals · all lessons available", width / 2, 34, MUTED_TEXT);
         int cellWidth = Math.min(560, Math.max(1, (width - 24) / columns()));
         int startX = (width - cellWidth * columns()) / 2;
         int visibleRows = visibleRows();
-        graphics.drawCenteredString(font, "↑ ↓ Select · Enter Read · Scroll for more", width / 2, height - 10, 0xFFBAB8AB);
+        graphics.drawCenteredString(font, "↑ ↓ Select · Enter Read · Scroll for more", width / 2, height - 10, MUTED_TEXT);
         if (briefs.isEmpty()) {
-            graphics.drawCenteredString(font, "No lessons available", width / 2, Math.max(LIST_TOP, height / 2), 0xFFBAB8AB);
+            graphics.drawCenteredString(font, "No lessons available", width / 2, Math.max(LIST_TOP, height / 2), MUTED_TEXT);
             return;
         }
         scrollRow = Math.max(0, Math.min(scrollRow, maximumScroll(visibleRows)));
@@ -110,14 +112,14 @@ final class LearningLibraryScreen extends Screen {
             int y = LIST_TOP + row * ROW_HEIGHT;
             var brief = briefs.get(index);
             boolean selected = index == session.index();
-            if (selected) graphics.fill(x, y, x + cellWidth - 2, y + ROW_HEIGHT - 2, 0x38C6A15B);
-            graphics.fill(x, y, x + 2, y + ROW_HEIGHT - 2, selected ? 0xFFC6A15B : 0x667A735F);
-            graphics.drawString(font, fit(brief.headline(), cellWidth - 12), x + 7, y + 6, 0xFFF0E5CE, false);
+            if (selected) graphics.fill(x, y, x + cellWidth - 2, y + ROW_HEIGHT - 2, SELECTED_SURFACE);
+            graphics.fill(x, y, x + 2, y + ROW_HEIGHT - 2, selected ? SELECTION : withAlpha(BORDER, 0x66));
+            graphics.drawString(font, fit(brief.headline(), cellWidth - 12), x + 7, y + 6, TEXT, false);
             String stateLabel = seen.contains(brief.id())
                 ? Component.translatable("screen.better_discovery_guides.lesson_seen").getString()
                 : brief.category().toUpperCase();
             graphics.drawString(font, fit(stateLabel, cellWidth - 12), x + 7, y + 19,
-                seen.contains(brief.id()) ? 0xFF9BB59B : 0xFF9FA996, false);
+                seen.contains(brief.id()) ? PROGRESS : MUTED_TEXT, false);
         }
     }
 

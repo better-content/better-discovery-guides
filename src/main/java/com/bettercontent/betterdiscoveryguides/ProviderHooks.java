@@ -18,7 +18,6 @@ import com.bettercontent.betterdiscoveryguides.compat.bettercontent.EconomyThrea
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.HeatSyncThreads;
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.RpgStatsThreads;
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.RealisticOresThreads;
-import com.bettercontent.betterdiscoveryguides.compat.bettercontent.SettlementRoadThreads;
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.WaterSurvivalThreads;
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.WorldLifecycleThreads;
 import com.bettercontent.betterdiscoveryguides.compat.bettercontent.BetterContentFixesThreads;
@@ -55,9 +54,6 @@ final class ProviderHooks {
         }
         if (ModList.get().isLoaded("better_industrial_heat")) {
             MinecraftForge.EVENT_BUS.register(HeatSyncThreads.class);
-        }
-        if (ModList.get().isLoaded("better_settlement_roads")) {
-            MinecraftForge.EVENT_BUS.register(SettlementRoadThreads.class);
         }
         if (ModList.get().isLoaded("better_drinking_water")) {
             MinecraftForge.EVENT_BUS.register(WaterSurvivalThreads.class);

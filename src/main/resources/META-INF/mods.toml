@@ -90,12 +90,6 @@ versionRange="[0.3.0,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.${mod_id}]]
-modId="better_settlement_roads"
-mandatory=false
-versionRange="[0.1.0]"
-ordering="AFTER"
-side="BOTH"
-[[dependencies.${mod_id}]]
 modId="better_survival_physiology"
 mandatory=false
 versionRange="[0.1.1]"

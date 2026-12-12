@@ -1,5 +1,7 @@
 package com.bettercontent.betterdiscoveryguides;
 
+import com.bettercontent.gameplaynotices.BetterUiTheme;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -44,8 +46,8 @@ final class ReadingText {
             int contentHeight = height + extraHeight;
             int thumb = Math.max(8, viewportHeight * viewportHeight / contentHeight);
             int thumbY = y + offset * (viewportHeight - thumb) / maximumScroll(viewportHeight, extraHeight);
-            graphics.fill(x + panelWidth - 3, y, x + panelWidth - 1, y + viewportHeight, 0xFF343C36);
-            graphics.fill(x + panelWidth - 3, thumbY, x + panelWidth - 1, thumbY + thumb, 0xFFC6A15B);
+            graphics.fill(x + panelWidth - 3, y, x + panelWidth - 1, y + viewportHeight, BetterUiTheme.SURFACE);
+            graphics.fill(x + panelWidth - 3, thumbY, x + panelWidth - 1, thumbY + thumb, BetterUiTheme.BORDER);
         }
     }
 }

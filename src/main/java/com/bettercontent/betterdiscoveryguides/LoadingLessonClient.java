@@ -1,5 +1,7 @@
 package com.bettercontent.betterdiscoveryguides;
 
+import static com.bettercontent.gameplaynotices.BetterUiTheme.*;
+
 import com.bettercontent.betterdiscoveryguides.mixin.LevelLoadingScreenAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -16,20 +18,19 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Loading lessons, their exposure clock, and Lessons presentation. */
+/** Loading lessons, display history, and Lessons presentation. */
 @Mod.EventBusSubscriber(modid = LearningSurfaces.MOD_ID, value = Dist.CLIENT)
 public final class LoadingLessonClient {
     private static LoadingBriefSession currentBriefs;
     private static LoadingBriefRotation.State briefState;
-    private static boolean briefDisplayed;
 
     private LoadingLessonClient() {}
 
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         var minecraft = Minecraft.getInstance();
-        if (briefDisplayed && currentBriefs != null && minecraft.player != null
-                && minecraft.level != null && minecraft.screen == null) dismissBrief();
+        if (currentBriefs != null && minecraft.player != null
+                && minecraft.level != null && minecraft.screen == null) discardBrief();
     }
 
     @SubscribeEvent public static void opening(ScreenEvent.Opening event) {
@@ -77,7 +78,7 @@ public final class LoadingLessonClient {
                 -textWidth / 2 + ox, oy, colorAlpha, false);
         }
         graphics.drawString(Minecraft.getInstance().font, text, -textWidth / 2, 0,
-            colorAlpha | 0xFFFFFF, false);
+            colorAlpha | (TEXT & 0xffffff), false);
         graphics.pose().popPose();
     }
 
@@ -92,26 +93,14 @@ public final class LoadingLessonClient {
     private static void beginBrief() {
         briefState = LoadingBriefStore.load();
         currentBriefs = new LoadingBriefSession(LoadingBriefs.INSTANCE.all(), briefState);
-        briefDisplayed = false;
     }
 
     private static void discardBrief() {
         currentBriefs = null;
-        briefDisplayed = false;
-    }
-
-    private static void dismissBrief() {
-        if (currentBriefs == null) return;
-        briefState = LoadingBriefRotation.commit(briefState == null ? LoadingBriefStore.load() : briefState,
-            currentBriefs.viewed(), LoadingBriefs.INSTANCE.all());
-        LoadingBriefStore.save(briefState);
-        currentBriefs = null;
-        briefDisplayed = false;
     }
 
     static void renderWorldGenerationBrief(GuiGraphics graphics, LoadingBriefSession session, int progress,
                                              int screenWidth, int screenHeight) {
-        if (currentBriefs == session) briefDisplayed = true;
         var layout = LoadingBriefBackdropLayout.calculate(screenWidth, screenHeight, true);
         renderLoadingBackdrop(graphics, session, layout, screenWidth, screenHeight);
         drawOutlinedCentered(graphics,
@@ -119,10 +108,10 @@ public final class LoadingLessonClient {
             layout.headerY(), 1.0f, 1.0f);
         int percent = Mth.clamp(progress, 0, 100);
         graphics.fill(layout.barX() - 1, layout.barY() - 1, layout.barX() + layout.barWidth() + 1,
-            layout.barY() + 9, 0xFFC6A15B);
-        graphics.fill(layout.barX(), layout.barY(), layout.barX() + layout.barWidth(), layout.barY() + 8, 0xFF222923);
+            layout.barY() + 9, BORDER);
+        graphics.fill(layout.barX(), layout.barY(), layout.barX() + layout.barWidth(), layout.barY() + 8, SURFACE);
         graphics.fill(layout.barX(), layout.barY(), layout.barX() + Math.round(layout.barWidth() * percent / 100.0f),
-            layout.barY() + 8, 0xFF8E5BB7);
+            layout.barY() + 8, PROGRESS);
         drawOutlinedCentered(graphics,
             Component.translatable("screen.better_discovery_guides.building_spawn", percent), screenWidth / 2,
             layout.barY() + 11, 1.0f, 1.0f);
@@ -151,7 +140,6 @@ public final class LoadingLessonClient {
                                                      int screenWidth, int screenHeight, int controlRows) {
         var session = currentBriefs;
         if (session == null) return false;
-        briefDisplayed = true;
         var layout = LoadingBriefBackdropLayout.calculate(screenWidth, screenHeight, false,
             controlRows);
         renderLoadingBackdrop(graphics, session, layout, screenWidth, screenHeight);
@@ -163,14 +151,13 @@ public final class LoadingLessonClient {
     private static void renderLoadingBackdrop(GuiGraphics graphics, LoadingBriefSession session,
                                                LoadingBriefBackdropLayout layout, int screenWidth,
                                                int screenHeight) {
-        graphics.fill(0, 0, screenWidth, screenHeight, 0xFF0B0E0C);
+        graphics.fill(0, 0, screenWidth, screenHeight, BACKGROUND);
         graphics.blit(session.current().art(), layout.artX(), layout.artY(), layout.artWidth(), layout.artHeight(),
             0, 0, 512, 256, 512, 256);
     }
 
     private static void renderLoadingCaption(GuiGraphics graphics, LoadingBriefSession session,
                                               LoadingBriefBackdropLayout layout) {
-        session.observe(net.minecraft.Util.getMillis());
         var font = Minecraft.getInstance().font;
         var brief = session.current();
         var title = font.split(Component.literal(brief.headline()), layout.textWidth());
@@ -179,16 +166,20 @@ public final class LoadingLessonClient {
         int needed = 34 + (title.size() + body.size() + action.size()) * 10;
         int bottom = layout.captionY() + layout.captionHeight();
         int top = Math.max(layout.barY() > 0 ? layout.barY() + 28 : 26, bottom - needed);
-        graphics.fill(layout.captionX(), top, layout.captionX() + layout.captionWidth(), bottom, 0xEC101412);
+        graphics.fill(layout.captionX(), top, layout.captionX() + layout.captionWidth(), bottom, withAlpha(BACKGROUND, 0xec));
         int lineY = top + 8;
         graphics.drawString(font, Component.translatable("screen.better_discovery_guides.lesson_count",
-            brief.category().toUpperCase(), session.index() + 1, session.size()), layout.textX(), lineY, 0xFFBAB8AB, false);
+            brief.category().toUpperCase(), session.index() + 1, session.size()), layout.textX(), lineY, MUTED_TEXT, false);
         lineY += 14;
-        for (var line : title) { graphics.drawString(font, line, layout.textX(), lineY, 0xFFF0E5CE, false); lineY += 10; }
+        for (var line : title) { graphics.drawString(font, line, layout.textX(), lineY, HEADING, false); lineY += 10; }
         lineY += 4;
-        for (var line : body) { graphics.drawString(font, line, layout.textX(), lineY, 0xFFF0E5CE, false); lineY += 10; }
+        for (var line : body) { graphics.drawString(font, line, layout.textX(), lineY, TEXT, false); lineY += 10; }
         lineY += 4;
-        for (var line : action) { graphics.drawString(font, line, layout.textX(), lineY, 0xFFE7CA8B, false); lineY += 10; }
+        for (var line : action) { graphics.drawString(font, line, layout.textX(), lineY, EMERALD, false); lineY += 10; }
+        if (session == currentBriefs && session.markDisplayed()) {
+            briefState = LoadingBriefRotation.commit(briefState, java.util.List.of(brief.id()), LoadingBriefs.INSTANCE.all());
+            LoadingBriefStore.save(briefState);
+        }
     }
 
     static String lessonBody(LoadingBrief brief) {
@@ -216,21 +207,21 @@ public final class LoadingLessonClient {
     static ReadingText lessonText(LoadingBriefSession session, int width) {
         var brief = session.current();
         var text = new ReadingText(Minecraft.getInstance().font, width);
-        text.add(brief.category().toUpperCase() + " · LESSON " + (session.index() + 1) + " OF " + session.size(), 0xFFBAB8AB);
+        text.add(brief.category().toUpperCase() + " · LESSON " + (session.index() + 1) + " OF " + session.size(), MUTED_TEXT);
         text.gap();
-        text.add(brief.headline(), 0xFFF0E5CE);
+        text.add(brief.headline(), HEADING);
         text.gap();
-        text.add(lessonBody(brief), 0xFFF0E5CE);
+        text.add(lessonBody(brief), TEXT);
         text.gap();
-        text.add("TRY THIS: " + lessonAction(brief), 0xFFE7CA8B);
+        text.add("TRY THIS: " + lessonAction(brief), EMERALD);
         return text;
     }
 
     static void renderLessonCard(GuiGraphics graphics, LoadingBriefSession session, LoadingBriefLayout layout, int scroll) {
         graphics.fill(layout.panelX() - 1, layout.panelY() - 1,
-            layout.panelX() + layout.panelWidth() + 1, layout.panelY() + layout.panelHeight() + 1, 0xFF746344);
+            layout.panelX() + layout.panelWidth() + 1, layout.panelY() + layout.panelHeight() + 1, BORDER);
         graphics.fill(layout.panelX(), layout.panelY(), layout.panelX() + layout.panelWidth(),
-            layout.panelY() + layout.panelHeight(), 0xFF101412);
+            layout.panelY() + layout.panelHeight(), BACKGROUND);
         if (layout.showArt()) graphics.blit(session.current().art(), layout.artX(), layout.artY(), layout.artWidth(), layout.artHeight(),
             0, 0, 512, 256, 512, 256);
         lessonText(session, layout.textWidth() - 8).render(graphics, layout.textX(), layout.textY(),

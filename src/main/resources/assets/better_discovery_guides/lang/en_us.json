@@ -18,7 +18,7 @@
   "screen.better_discovery_guides.related_thread": "Related Thread",
   "screen.better_discovery_guides.open_guide": "Open Guide",
   "key.better_discovery_guides.open_reader": "Open Threads",
-  "key.categories.better_discovery_guides": "Better Content",
+  "key.categories.better_discovery_guides": "Good Content",
   "message.better_discovery_guides.thread_discovered": "Discovered: %s",
   "message.better_discovery_guides.thread_remembered": "Remembered: %s",
   "screen.better_discovery_guides.journal_status": "%1$s this generation · %2$s lineage discoveries · %3$s unread",

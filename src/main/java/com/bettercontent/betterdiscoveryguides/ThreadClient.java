@@ -1,5 +1,7 @@
 package com.bettercontent.betterdiscoveryguides;
 
+import static com.bettercontent.gameplaynotices.BetterUiTheme.*;
+
 import com.bettercontent.betterdiscoveryguides.LearningSurfaces;
 import com.bettercontent.betterdiscoveryguides.mixin.LevelLoadingScreenAccessor;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -31,7 +33,6 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = LearningSurfaces.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ThreadClient {
-    static final int ARCHIVE_GOLD = 0xC6A15B;
     static final int ART_TEXTURE_WIDTH = 256;
     static final int ART_TEXTURE_HEIGHT = 384;
     public static final KeyMapping OPEN = new KeyMapping("key.better_discovery_guides.open_reader", InputConstants.Type.KEYSYM,
@@ -98,18 +99,18 @@ public final class ThreadClient {
         var layout = UnreadBadgeLayout.calculate(screenWidth, screenHeight, keyWidth, lines);
         int textWidth = Math.max(1, layout.width() - 12);
         String key = fit(binding, layout.keyWidth());
-        drawOutlined(graphics, key, layout.right()-Minecraft.getInstance().font.width(key), layout.y()+3, 0xFFC6A15B);
+        drawOutlined(graphics, key, layout.right()-Minecraft.getInstance().font.width(key), layout.y()+3, HEADING);
         drawTeaseLine(graphics, "Threads", layout.right()-Minecraft.getInstance().font.width(key)-5, layout.y()+3,
-            Math.max(1, layout.keyX()-layout.x()-9), 0xFFF0E5CE);
+            Math.max(1, layout.keyX()-layout.x()-9), TEXT);
         for (int i = 0; i < pending.visible().size(); i++) {
             var card = pending.visible().get(i);
             var definition = ThreadArt.BY_ID.get(card.id());
             String shortName = definition == null ? card.title() : definition.shortTitle();
-            drawTeaseLine(graphics, shortName, layout.right(), layout.y()+21+i*12, textWidth, 0xFFE0D4BB);
+            drawTeaseLine(graphics, shortName, layout.right(), layout.y()+21+i*12, textWidth, MUTED_TEXT);
         }
         if (pending.olderCount() > 0) drawTeaseLine(graphics,
             "+"+pending.olderCount()+" older", layout.right(),
-            layout.y()+21+pending.visible().size()*12, textWidth, 0xFFC6A15B);
+            layout.y()+21+pending.visible().size()*12, textWidth, HEADING);
     }
 
     private static void drawTeaseLine(GuiGraphics graphics, String text, int right, int y, int maxWidth, int color) {
@@ -136,13 +137,13 @@ public final class ThreadClient {
 
     static void renderSealedPlate(GuiGraphics graphics,int x,int y,int width,int height,int suitColor,int aspectColor,int seed,boolean selected) {
         graphics.fill(x-2,y-2,x+width+2,y+height+2,((selected?0xCC:0x78)<<24)|suitColor);
-        graphics.fill(x, y, x + width, y + height, 0xFF111513);
+        graphics.fill(x, y, x + width, y + height, BACKGROUND);
         int traceAlpha = selected ? 0xB0 : 0x78;
         for (int i = 0; i < 5; i++) {
             int mixed = mix(seed + i * 71);
             int tx = x + 2 + Math.floorMod(mixed, Math.max(1, width - 4));
             int ty = y + 2 + i * Math.max(1, (height - 5) / 5);
-            graphics.fill(tx, ty, Math.min(x + width - 1, tx + 2), ty + 1, (traceAlpha << 24) | aspectColor);
+            graphics.fill(tx, ty, Math.min(x + width - 1, tx + 2), ty + 1, withAlpha(aspectColor, traceAlpha));
         }
     }
 
