@@ -1364,7 +1364,7 @@
       "id": "font_return",
       "concept_id": "powers.doors_borrow_worlds",
       "pool": "discovery",
-      "text": "A Dimensional Font drops you in another world. Work out how you'll get home. Pack for the trip before you step through.",
+      "text": "Pack for the trip and plan your return before you drink from a Dimensional Font. Use the basin with an empty hand.",
       "contexts": [],
       "required_mods": [
         "better_dimension_fonts"

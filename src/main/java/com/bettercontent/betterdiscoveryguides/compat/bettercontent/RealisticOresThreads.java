@@ -19,7 +19,7 @@ public final class RealisticOresThreads {
     private RealisticOresThreads() {}
     private record Extraction(String family, long tick) {}
     private static final List<String> FAMILIES = List.of("black_shale", "brassroot", "coal_measures",
-        "copper_bloom", "evaporite_beds", "hotstone", "ironstone", "tin_quartz");
+        "copper_bloom", "embercrown", "ghostpitch", "highland_skarn", "ironstone", "tin_quartz");
     private static final Map<UUID, Extraction> RECENT_EXTRACTIONS = new ConcurrentHashMap<>();
 
     @SubscribeEvent

@@ -233,7 +233,7 @@
           "producer": "better-discovery-guides"
         }
       ],
-      "scene": "Tinkers pick in foreground, a folded cartographic map pointing across a barren landscape toward a distant radial Font.",
+      "scene": "A folded survey map and pick overlook a radial court. At its center is a low square Dimensional Font basin with a broad base, projecting rim and flat turquoise charge; no standing portal.",
       "evidence": {
         "implementation": ["mod_source/better-dimension-fonts/src/main/kotlin/com/bettercontent/betterdimensionfonts/trade/DimensionalFontMapTrades.kt"],
         "adapter_sources": [

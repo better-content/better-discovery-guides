@@ -113,23 +113,13 @@ public final class FirstUseCues {
         BlockPos last = LAST_PROXIMITY_CHECK.get(player.getUUID());
         if (!force && last != null && last.distManhattan(center) < 3) return;
         LAST_PROXIMITY_CHECK.put(player.getUUID(), center.immutable());
-        boolean font = !ThreadPlayerState.get(player).known.contains("font_trip_time_budget");
-        boolean hotstone = !ThreadPlayerState.get(player).known.contains("hotstone_dangerous_ground");
-        if (!font && !hotstone) return;
+        if (ThreadPlayerState.get(player).known.contains("font_trip_time_budget")) return;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-4, -2, -4), center.offset(4, 2, 4))) {
             ResourceLocation key = ForgeRegistries.BLOCKS.getKey(player.serverLevel().getBlockState(pos).getBlock());
-            if (key == null) continue;
-            String block = key.toString();
-            if (font && block.equals("better_dimension_fonts:dimensional_font")) {
+            if (key != null && key.toString().equals("better_dimension_fonts:dimensional_font")) {
                 once(player, "font_trip_time_budget", "font_approach", "first");
-                font = false;
+                break;
             }
-            if (hotstone && (block.equals("better_ore_geology:hotstone") || block.equals("better_ore_geology:deepslate_hotstone")
-                    || block.startsWith("excavated_variants:") && block.endsWith("_hotstone"))) {
-                once(player, "hotstone_dangerous_ground", "hotstone_approach", "first");
-                hotstone = false;
-            }
-            if (!font && !hotstone) break;
         }
     }
 
