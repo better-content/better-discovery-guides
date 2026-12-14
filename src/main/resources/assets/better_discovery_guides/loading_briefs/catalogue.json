@@ -81,11 +81,11 @@
     {
       "id": "movement",
       "concept_id": "controls.pack_specific_actions",
-      "sources": ["better-content-modpack/options.txt", "mod_source/better-compat-fixes/src/main/java/com/bettercontent/bettercompatfixes/client/ArrowDoubleTapDodgeClient.java"],
+      "sources": ["better-content-modpack/options.txt", "mod_source/better-compat-fixes/src/main/java/com/bettercontent/bettercompatfixes/learning/ParCoolControlLearning.java"],
       "owner": "better-compat-fixes",
       "category": "Movement",
       "headline": "Movement Controls",
-      "body": "Advanced movement uses stamina. Fast run: {fast_run}. Vault: {vault}. Direct dodge: {dodge}. To dodge without a direct binding, hold Left Shift without crouching and double-tap an arrow key.",
+      "body": "Open the skill tree with {skill_tree}. Unlock Vault, then fast run ({fast_run}) into a low obstacle. Learn Trick Jump to unlock Dodge ({dodge} plus a direction). Watch your stamina.",
       "action": "Practice the movements on safe ground.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/movement.png"
     },

@@ -5,7 +5,7 @@
       "id": "practice_dodge",
       "concept_id": "controls.pack_specific_actions",
       "pool": "survival",
-      "text": "Fast running, vaulting, and dodging use separate keys. The Movement lesson lists your bindings. Practice each one on safe ground before a fight needs it.",
+      "text": "Learn Vault and Dodge in the ParCool skill tree. Fast run into a low obstacle to vault, or press Dodge while moving. Practice on safe ground.",
       "contexts": [
         "combat",
         "projectile",

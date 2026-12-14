@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-/** Version-pinned PneumaticCraft 6.0.22 native pressure episode. */
+/** Version-pinned PneumaticCraft 6.0.23 native pressure episode. */
 public final class PneumaticThreads {
     private PneumaticThreads() {}
 

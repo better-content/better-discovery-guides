@@ -1,6 +1,6 @@
 package com.bettercontent.betterdiscoveryguides.compat;
 import com.bettercontent.betterdiscoveryguides.ThreadSignals;
-import com.rae.creatingspace.content.rocket.RocketContraptionEntity;
+import com.rae.creatingspace.content.rocket.contraption.entity.RocketContraptionEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.EntityMountEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
