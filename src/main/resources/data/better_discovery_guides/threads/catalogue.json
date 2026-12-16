@@ -71,9 +71,9 @@
       "topic": "world",
       "order": 4,
       "art": "better_discovery_guides:textures/gui/threads/start_tinkers_tools.png",
-      "event": "You made a primitive hand axe.",
+      "event": "You made a Tinkers hand axe.",
       "cause": "The axe starts the wood supply. A Part Builder and a Tinker Station turn that wood into your first durable mining tool.",
-      "action": "Make those two stations, build tool parts, and assemble a pickaxe.",
+      "action": "Make the stations. Build a pick head, a tool handle and a tool binding, then assemble the pickaxe.",
       "discovery_routes": [
         {
           "id": "start_tinkers_tools",
@@ -141,9 +141,9 @@
       "topic": "materials",
       "order": 23,
       "art": "better_discovery_guides:textures/gui/threads/maintain_tinkers_tool.png",
-      "event": "Your assembled Tinkers tool is running low.",
+      "event": "One of your Tinkers items has 20% durability or less.",
       "cause": "A worn Tinkers tool is repaired, not replaced - it keeps its parts and its history.",
-      "action": "Inspect its repair material and restore it before the next expedition.",
+      "action": "For a tool, check its repair material and restore it before the next expedition.",
       "discovery_routes": [
         {
           "id": "maintain_tinkers_tool",

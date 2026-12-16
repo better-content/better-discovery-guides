@@ -35,6 +35,12 @@ final class DeathHintsTest {
             }
         }
     }
+    @Test void menuCanTeachMendWithoutAnActiveInjury() throws Exception {
+        var mend = catalogue().stream().filter(h -> h.id().equals("injury_find_medicine")).findFirst().orElseThrow();
+        var selected = DeathHintRotation.select(List.of(mend), "general", "menu",
+            DeathHintRotation.State.empty(), mod -> true, new Random(1), Set.of());
+        assertEquals(mend, selected.hint());
+    }
     @Test void unavailableModsAndMissingEvidenceNeverInventADiagnosis() throws Exception {
         var locked=catalogue().stream().filter(h->h.id().equals("door_healing_locked")).findFirst().orElseThrow();
         assertEquals(DeathHints.FALLBACK,DeathHintRotation.select(List.of(locked),"general","pause",DeathHintRotation.State.empty(),m->true,new Random(),Set.of()).hint());

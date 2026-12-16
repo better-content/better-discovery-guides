@@ -37,7 +37,7 @@ public final class DeathHintClient {
         Map.entry("survival.trauma_penalties", "survival_injury_treatment_prepare"),
         Map.entry("works.better_rail_beetle", "works_rail_beetle"),
         Map.entry("works.meteor_logistics", "works_machines_can_remember"),
-        Map.entry("world.overworld_rat_ecology", "world_stone_makes_promises"),
+        Map.entry("world.overworld_rat_ecology", "world_overworld_rat_ecology"),
         Map.entry("world.better_bumblezone_crops", "world_bumblezone_cultivars")
     );
     private static final Random RANDOM = new Random();

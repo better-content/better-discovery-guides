@@ -477,7 +477,7 @@
       "id": "milk_effects",
       "concept_id": "survival.hazard_preparation",
       "pool": "survival",
-      "text": "Milk clears every effect you have. That includes the ones keeping you alive. Check your timers before you drink.",
+      "text": "Milk clears many effects, including some helpful ones. It won't cure Irradiated or Soul Hunger. Check your effects before you drink.",
       "contexts": [
         "magic",
         "fire",
@@ -487,7 +487,10 @@
       "required_mods": [],
       "requirements": [],
       "sources": [
-        "minecraft@1.20.1: LivingEntity, MobEffects, MilkBucketItem, FoodData"
+        "minecraft@1.20.1: MilkBucketItem",
+        "Alex's Caves: IrradiatedEffect.getCurativeItems",
+        "Goety: SoulHungerEffect.getCurativeItems",
+        "mod_source/better-rpg-progression/src/main/java/com/bettercontent/betterrpgprogression/common/event/MilkPreservation.java"
       ],
       "surfaces": [
         "menu",
@@ -1209,7 +1212,7 @@
       "id": "font_metallurgy",
       "concept_id": "works.motion_becomes_industry",
       "pool": "discovery",
-      "text": "Combine two different underground rock families to make grout. Check the pairs in EMI, then smelt or blast the grout into Seared Bricks.",
+      "text": "Mix one clay ball with three different crushed linings to make three grout. Check EMI for eligible linings, then smelt or blast the grout into Seared Bricks.",
       "contexts": [],
       "required_mods": [
         "better_dimension_fonts",
@@ -1345,16 +1348,15 @@
       "id": "ore_stage_storage",
       "concept_id": "works.chemistry_remembers_sequence",
       "pool": "discovery",
-      "text": "Chunk, crushed, concentrate - different stages, different machines. Keep them distinguishable in storage or you'll reprocess something by mistake.",
+      "text": "Keep ore chunks separate from crushed feed. Mill chunks, then sift the feed. Craft old concentrates on their own to recover nuggets.",
       "contexts": [],
       "required_mods": [
         "better_ore_geology"
       ],
       "requirements": [],
       "sources": [
-        "mod_source/better-ore-geology/src/main/java/com/bettercontent/betteroregeology/block/SurfaceSampleBlock.java",
-        "mod_source/better-ore-geology/src/main/resources/data/better_ore_geology/processing_definitions/copper_bloom.json",
-        "mod_source/better-ore-geology/src/main/resources/data/better_ore_geology/recipes/crafting/small_chunks/ironstone.json"
+        "better-content-modpack/kubejs/server_scripts/processing/ore_crushing.js",
+        "better-content-modpack/kubejs/server_scripts/processing/family_splits.js"
       ],
       "surfaces": [
         "menu"
@@ -1688,15 +1690,15 @@
       "id": "world_successor",
       "concept_id": "fragility.world_can_be_condensed",
       "pool": "teaser",
-      "text": "A World Condenser can start a successor world. Its interface spells out what the reset costs before you commit.",
+      "text": "On dedicated servers, players can stage a successor world at the World Condenser. Check the costs before a server operator commits the reset.",
       "contexts": [],
       "required_mods": [
         "better_world_management"
       ],
       "requirements": [],
       "sources": [
-        "mod_source/better-world-management/src/main/java/com/bettercontent/betterworldmanagement/SchematicLibrary.java",
-        "mod_source/better-world-management/src/main/java/com/bettercontent/betterworldmanagement/WorldCondenserBlockEntity.java"
+        "mod_source/better-world-management/src/main/java/com/bettercontent/betterworldmanagement/PrestigeService.java",
+        "mod_source/better-world-management/src/main/java/com/bettercontent/betterworldmanagement/WorldCondenserInterfaceBlock.java"
       ],
       "surfaces": [
         "menu"
@@ -2290,24 +2292,16 @@
       "concept_id": "survival.injury_find_medicine",
       "pool": "survival",
       "text": "Healing HP does not clear injuries. Open your inventory and select Mend. Treatment needs time, not medicine.",
-      "contexts": [
-        "injury_uncured"
-      ],
+      "contexts": [],
       "required_mods": [
         "better_deaths_door"
       ],
-      "requirements": [
-        "injury_uncured"
-      ],
+      "requirements": [],
       "sources": [
         "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/HintContextEvents.java",
         "mod_source/better-deaths-door/src/main/java/com/bettercontent/betterdeathsdoor/state/BodySnapshot.java"
       ],
-      "surfaces": [
-        "pause",
-        "menu",
-        "death"
-      ]
+      "surfaces": ["menu"]
     },
     {
       "id": "context_crash",

@@ -8,7 +8,7 @@
       "owner": "better-discovery-guides",
       "category": "Discovery",
       "headline": "Using Threads",
-      "body": "Threads is your journal of the rules you uncover through play, and it opens with the shown key - M by default. The Lessons tab carries survival instruction from your first minute, long before any discovery.",
+      "body": "Press {threads} to open Threads, your journal of discoveries. The Lessons tab is available from the start, before you discover anything.",
       "action": "Press your Threads key, then select Lessons.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/threads.png"
     },
@@ -30,7 +30,7 @@
       "owner": "better-drinking-water",
       "category": "Hydration",
       "headline": "Drinking Safe Water",
-      "body": "Water at purity 3 is safe to drink. Collect rain, melt snow by a campfire, and carry it in bottles - bottles fit Curios slots, so keep some on hand.",
+      "body": "Collect rain or melt snow by a campfire. Neither guarantees safe water. Check the bottle and purify to level 3 before drinking or equipping it in a Curios slot.",
       "action": "Prepare safe drinking water before you travel.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/water.png"
     },
@@ -92,11 +92,11 @@
     {
       "id": "sleep",
       "concept_id": "survival.sleep_and_spawn",
-      "sources": ["mod_source/better-compat-fixes/src/main/java/com/bettercontent/bettercompatfixes/mixin/sleepingoverhaul/MinecraftServerMixin.java"],
+      "sources": ["better-content-modpack/config/globalgamerules-common.toml", "mod_source/better-spawns/src/main/kotlin/com/bettercontent/betterspawns/respawn/PersonalRespawnEvents.kt"],
       "owner": "better-compat-fixes",
       "category": "Rest",
       "headline": "Sleeping Safely",
-      "body": "Sleep moves the hours along; the world does not pause for it. Weather, temperature, ecology, and active threats all continue. Check the area before you use a bed.",
+      "body": "Shelter your bed and check for nearby monsters. By default, everyone who counts toward the sleep vote must sleep to skip the night. Using a bed does not move your locked respawn point.",
       "action": "Secure the area before you sleep.",
       "art": "better_discovery_guides:textures/gui/loading_briefs/sleep.png"
     },

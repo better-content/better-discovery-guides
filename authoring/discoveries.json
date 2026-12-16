@@ -51,7 +51,7 @@
           "producer": "better-discovery-guides"
         }
       ],
-      "scene": "Loose rock, flint, bone, a slender handle and hanging roots arranged around an unfinished hand axe on a rough timber stump; no hands or UI.",
+      "scene": "A chipped stone hand axe with a broad woven canvas binding. Show a folded canvas swatch and loose rocks, not cord or rope.",
       "evidence": {
         "adapter_sources": [
           "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/FirstUseCues.java"
@@ -91,9 +91,9 @@
       "topic": "world",
       "order": 4,
       "art": "better_discovery_guides:textures/gui/threads/start_tinkers_tools.png",
-      "event": "You made a primitive hand axe.",
+      "event": "You made a Tinkers hand axe.",
       "cause": "The axe starts the wood supply. A Part Builder and a Tinker Station turn that wood into your first durable mining tool.",
-      "action": "Make those two stations, build tool parts, and assemble a pickaxe.",
+      "action": "Make the stations. Build a pick head, a tool handle and a tool binding, then assemble the pickaxe.",
       "discovery_routes": [
         {
           "id": "start_tinkers_tools",
@@ -102,13 +102,13 @@
           "producer": "better-discovery-guides"
         }
       ],
-      "scene": "Primitive axe beside a timber Part Builder, separate pick head and handle, and a completed Tinkers pickaxe under soft workshop light.",
+      "scene": "Three distinct parts on the workbench: a pick head, a tool handle and a square tool binding.",
       "evidence": {
         "adapter_sources": [
           "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/FirstUseCues.java"
         ],
         "implementation": ["better-content-modpack/kubejs/data/kubejs/recipes/primitive", "better-content-modpack/mods/tinkers-construct.pw.toml"],
-        "positive": "You made a primitive hand axe.",
+        "positive": "You made a Tinkers hand axe.",
         "negative": "A bystander, unrelated item or location, and duplicate same-generation delivery do not qualify.",
         "solo": "Requires no second player."
       },
@@ -191,9 +191,9 @@
       "topic": "materials",
       "order": 23,
       "art": "better_discovery_guides:textures/gui/threads/maintain_tinkers_tool.png",
-      "event": "Your assembled Tinkers tool is running low.",
+      "event": "One of your Tinkers items has 20% durability or less.",
       "cause": "A worn Tinkers tool is repaired, not replaced - it keeps its parts and its history.",
-      "action": "Inspect its repair material and restore it before the next expedition.",
+      "action": "For a tool, check its repair material and restore it before the next expedition.",
       "discovery_routes": [
         {
           "id": "maintain_tinkers_tool",
@@ -208,7 +208,7 @@
           "mod_source/better-discovery-guides/src/main/java/com/bettercontent/betterdiscoveryguides/FirstUseCues.java"
         ],
         "implementation": ["better-content-modpack/mods/tinkers-construct.pw.toml"],
-        "positive": "Your assembled Tinkers tool is running low.",
+        "positive": "One of your Tinkers items has 20% durability or less.",
         "negative": "A bystander, unrelated item or location, and duplicate same-generation delivery do not qualify.",
         "solo": "Requires no second player."
       },

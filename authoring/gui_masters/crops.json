@@ -28,12 +28,12 @@
   },
   "loading_briefs/injury_treatment": {
     "crop": [
-      900,
-      450,
-      860,
-      430
+      0,
+      0,
+      1774,
+      887
     ],
-    "sheet": "raw/figure_free_brief1.png"
+    "sheet": "raw/injury_treatment.png"
   },
   "loading_briefs/life": {
     "crop": [
@@ -298,12 +298,12 @@
   },
   "menu_sketches/survival_injury_treatment_prepare": {
     "crop": [
-      779,
-      7,
-      746,
-      498
+      222,
+      0,
+      1330,
+      887
     ],
-    "sheet": "raw/figure_free_menu3.png"
+    "sheet": "raw/injury_treatment.png"
   },
   "menu_sketches/works_chemistry_remembers_sequence": {
     "crop": [
@@ -431,6 +431,15 @@
     ],
     "sheet": "raw/figure_free_menu5.png"
   },
+  "menu_sketches/world_overworld_rat_ecology": {
+    "crop": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "sheet": "raw/world_overworld_rat_ecology.png"
+  },
   "menu_sketches/world_roads_make_neighbours": {
     "crop": [
       5,
@@ -510,7 +519,7 @@
       1024,
       1536
     ],
-    "sheet": "raw/figure_free_card1.png"
+    "sheet": "raw/first_hand_axe.png"
   },
   "threads/maintain_tinkers_tool": {
     "crop": [
@@ -532,12 +541,12 @@
   },
   "threads/start_tinkers_tools": {
     "crop": [
-      687,
-      5,
-      332,
-      502
+      0,
+      0,
+      1024,
+      1536
     ],
-    "sheet": "raw/selected_cards_01.png"
+    "sheet": "raw/start_tinkers_tools.png"
   },
   "threads/transplanted_cultivar": {
     "crop": [

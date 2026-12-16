@@ -183,6 +183,7 @@ public final class LoadingLessonClient {
     }
 
     static String lessonBody(LoadingBrief brief) {
+        if (brief.id().equals("threads")) return brief.body().replace("{threads}", ThreadClient.readerBinding().getString());
         if (brief.id().equals("movement")) return brief.body().replace("{fast_run}", keyLabel("key.parcool.fast_move", "see Controls"))
             .replace("{skill_tree}", keyLabel("key.parcool.open_setting_skilltree", "see Controls"))
             .replace("{dodge}", keyLabel("key.parcool.dodge", "see Controls"));
